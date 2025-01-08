@@ -11,7 +11,7 @@ require('dotenv').config()
 const PORT = process.env.PORT;
 const DATABASE_URI = process.env.DATABASE_URI || "";
 const ALLOW_ORIGINS = process.env.ALLOW_ORIGINS || "";
-
+console.log(ALLOW_ORIGINS ? ALLOW_ORIGINS.split(',') : true,)
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(
@@ -36,3 +36,5 @@ mongoose.connect(DATABASE_URI).then(() => {
 }).catch((error) => {
     console.log("Failed to connect to database", error);
 })
+
+export default app;
