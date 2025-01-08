@@ -3,15 +3,24 @@ import express from 'express';
 import mongoose from 'mongoose';
 import bodyParser from 'body-parser';
 import eventRoutes from './routes/event';
+import cors from 'cors';
 
 const app = express();
 require('dotenv').config()
 
 const PORT = process.env.PORT;
 const DATABASE_URI = process.env.DATABASE_URI || "";
+const ALLOW_ORIGINS = process.env.ALLOW_ORIGINS || "";
 
 app.use(express.json());
 app.use(bodyParser.json());
+app.use(
+    cors({
+        origin: ALLOW_ORIGINS ? ALLOW_ORIGINS.split(',') : true,
+        credentials: true,
+        methods: ['POST, PUT, PATCH, DELETE, GET']
+    }
+    ));
 
 
 app.get('/', (req: Request, res: Response) => {
