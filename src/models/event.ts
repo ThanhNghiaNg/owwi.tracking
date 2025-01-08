@@ -8,6 +8,7 @@ const EventSchema = new Schema({
     user_ip: { type: String, required: true },
     location: { type: String, required: true },
     data: { type: Schema.Types.Mixed, required: true },
+    geo: { type: Schema.Types.Mixed, required: false },
     extra_data: { type: Schema.Types.Mixed, required: false }
 });
 
