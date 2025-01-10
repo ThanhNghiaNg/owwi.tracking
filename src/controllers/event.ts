@@ -14,8 +14,8 @@ export const addEventController = async (req: Request, res: Response) => {
             geo,
             extra_data: extra_data
         });
-        event.save().then((event: any) => {
-            res.send({ event });
+        event.save().then(() => {
+            res.status(201).send();
         }).catch((error: unknown) => {
             console.log({ error })
             res.status(500).send("Internal Server Error");
