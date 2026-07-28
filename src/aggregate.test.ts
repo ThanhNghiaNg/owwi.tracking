@@ -1,0 +1,3 @@
+import{describe,expect,it}from'vitest';import{range,total}from'./aggregate';import type{Log}from'./types';
+const logs:Log[]=[{id:'1',activityId:'water',value:2,at:'2026-07-28T02:00:00Z'},{id:'2',activityId:'water',value:3,at:'2026-07-28T05:00:00Z'},{id:'3',activityId:'read',value:20,at:'2026-07-28T05:00:00Z'}];
+describe('period aggregation',()=>{it('sums only the selected activity',()=>expect(total(logs,'water','day',new Date('2026-07-28T12:00:00+07:00'))).toBe(5));it('creates Monday-first week',()=>expect(range('week',new Date('2026-07-28')).start.getDay()).toBe(1));it('returns zero without entries',()=>expect(total(logs,'move','month',new Date('2026-07-28'))).toBe(0))});

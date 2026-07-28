@@ -1,0 +1,3 @@
+import{endOfDay,endOfMonth,endOfWeek,endOfYear,isWithinInterval,startOfDay,startOfMonth,startOfWeek,startOfYear}from'date-fns';import type{Log,Period}from'./types';
+export function range(period:Period,date:Date){const o={weekStartsOn:1 as const};if(period==='day')return{start:startOfDay(date),end:endOfDay(date)};if(period==='week')return{start:startOfWeek(date,o),end:endOfWeek(date,o)};if(period==='month')return{start:startOfMonth(date),end:endOfMonth(date)};return{start:startOfYear(date),end:endOfYear(date)}}
+export function total(logs:Log[],activityId:string,period:Period,date:Date){const r=range(period,date);return logs.filter(x=>x.activityId===activityId&&isWithinInterval(new Date(x.at),r)).reduce((n,x)=>n+x.value,0)}

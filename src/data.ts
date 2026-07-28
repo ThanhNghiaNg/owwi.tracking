@@ -1,0 +1,4 @@
+import Dexie,{type EntityTable} from 'dexie';import type{Activity,Log}from'./types';
+export const db=new Dexie('nhip-tracker') as Dexie&{activities:EntityTable<Activity,'id'>;logs:EntityTable<Log,'id'>};db.version(1).stores({activities:'id,name,archived',logs:'id,activityId,at'});
+export const defaults:Activity[]=[{id:'water',name:'Uống nước',icon:'Droplets',color:'#0b7285',unit:'ly',target:8,cadence:'daily'},{id:'move',name:'Vận động',icon:'Footprints',color:'#d9480f',unit:'phút',target:30,cadence:'daily'},{id:'read',name:'Đọc sách',icon:'BookOpen',color:'#6741d9',unit:'phút',target:20,cadence:'daily'},{id:'focus',name:'Tập trung',icon:'Timer',color:'#087f5b',unit:'phiên',target:4,cadence:'daily'}];
+export async function seed(){if(await db.activities.count()===0)await db.activities.bulkAdd(defaults)}
