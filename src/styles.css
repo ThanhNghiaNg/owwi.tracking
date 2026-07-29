@@ -12,3 +12,4 @@ html,body,#root{width:100%;max-width:100%;overflow-x:clip}body{min-width:0}.app,
 .manage-list>div{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;justify-content:initial}.row-actions{margin:0;width:auto;min-width:max-content}.data-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:480px){.manage-list>div{flex-wrap:nowrap}.row-actions{margin:0;width:auto}.row-actions button{flex:none}}
 @media(max-width:330px){.manage-list>div{grid-template-columns:38px minmax(0,1fr)}.row-actions{grid-column:2;min-width:0;width:100%}.row-actions button{flex:1}}
+.install-sheet{min-height:0}.install-sheet ol{margin:0;padding:4px 0 18px 24px;display:grid;gap:13px;color:var(--muted);font-size:13px;line-height:1.55}.install-sheet p{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.55}
