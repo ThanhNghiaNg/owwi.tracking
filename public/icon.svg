@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#087f5b"/><path d="M126 275l75 75 185-190" fill="none" stroke="#fff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Nhịp">
+  <defs>
+    <radialGradient id="bg" cx="28%" cy="18%" r="95%"><stop stop-color="#173d72"/><stop offset=".52" stop-color="#0c1d38"/><stop offset="1" stop-color="#07101f"/></radialGradient>
+    <linearGradient id="pulse" x1="70" y1="280" x2="442" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#609cff"/><stop offset=".48" stop-color="#35d29f"/><stop offset="1" stop-color="#8ff5d2"/></linearGradient>
+    <filter id="glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="164" fill="none" stroke="#5f9cff" stroke-opacity=".16" stroke-width="2"/>
+  <circle cx="256" cy="256" r="126" fill="none" stroke="#35d29f" stroke-opacity=".12" stroke-width="2"/>
+  <path d="M76 270h76l30-64 55 126 55-174 52 112h92" fill="none" stroke="url(#pulse)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <circle cx="436" cy="270" r="14" fill="#8ff5d2"/>
+</svg>
