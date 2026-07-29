@@ -61,3 +61,12 @@ npm run dev       # PWA :5020, proxy /api → :5021
 Biến bắt buộc: `MONGODB_URI`, `JWT_SECRET`, `SMTP_NAME`, `SMTP_PASSWORD`, `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`. Gmail SMTP dùng app password; không dùng mật khẩu Gmail thường. Google OAuth cần thêm origin `http://localhost:5020` (và domain HTTPS production) trong Google Cloud Console.
 
 Auth cookie: httpOnly, SameSite=Lax; production bật Secure. OTP 10 phút; reset link 30 phút; password bcrypt cost 12; auth endpoints rate-limited.
+
+
+## Deploy Vercel (frontend + API)
+
+1. Import this repository into Vercel.
+2. Add environment variables: `MONGODB_URI`, `JWT_SECRET`, `APP_URL`, `SMTP_NAME`, `SMTP_PASSWORD`, `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`.
+3. Set `APP_URL` to the production Vercel/custom-domain URL, then deploy.
+
+Vercel serves the Vite PWA and the Express API together under `/api`; `API_PORT` is not used in production. MongoDB must be reachable from Vercel (MongoDB Atlas recommended). Add the deployed origin to the Google OAuth Web client.
