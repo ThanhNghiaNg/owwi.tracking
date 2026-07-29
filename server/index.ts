@@ -17,7 +17,7 @@ const userSchema=new Schema({email:{type:String,unique:true,index:true},password
 const cloudSchema=new Schema({userId:{type:Schema.Types.ObjectId,unique:true,index:true},activities:{type:[Schema.Types.Mixed],default:[]},logs:{type:[Schema.Types.Mixed],default:[]},revision:{type:Number,default:0},syncedAt:Date},{timestamps:true});
 const User=mongoose.model('User',userSchema);const Cloud=mongoose.model('CloudData',cloudSchema);
 const app=express();app.set('trust proxy',1);app.use(helmet());app.use(cors({origin:env.APP_URL,credentials:true}));app.use(express.json({limit:'1mb'}));app.use(cookieParser());
-const limiter=rateLimit({windowMs:15*60_000,limit:20,standardHeaders:true,legacyHeaders:false});app.use('/api/auth',limiter);
+const limiter=rateLimit({windowMs:15*60_000,limit:30,standardHeaders:true,legacyHeaders:false,skip:(req)=>req.method==='GET',handler:(_req,res,_next,options)=>res.status(options.statusCode).json({error:'RATE_LIMITED',retryAfterSeconds:Math.ceil(options.windowMs/1000)})});app.use('/api/auth',limiter);
 const emailSchema=z.string().email().transform(v=>v.trim().toLowerCase());const passSchema=z.string().min(8).max(128);
 const hashToken=(s:string)=>crypto.createHash('sha256').update(s).digest('hex');
 const tokenFor=(id:string)=>jwt.sign({sub:id},env.JWT_SECRET,{expiresIn:'7d'});const cookieOptions={httpOnly:true,sameSite:'lax' as const,secure:env.NODE_ENV==='production',maxAge:7*86400_000,path:'/'};
